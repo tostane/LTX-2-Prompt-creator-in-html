@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTX-2 Video Prompt Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #0f172a, #1e293b);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="p-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-slate-800 rounded-lg shadow-2xl p-6 mb-6 border border-slate-700">
+                <h1 class="text-3xl font-bold text-white mb-2">LTX-2 Video Prompt Builder</h1>
+                <p class="text-slate-400">Build professional video prompts with ease</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <!-- Subject & Action -->
+                <div class="bg-slate-800 rounded-lg p-5 border border-slate-700">
+                    <h2 class="text-xl font-semibold text-white mb-4">Subject & Action</h2>
+                    
+                    <label class="block mb-3">
+                        <span class="text-slate-300 text-sm font-medium">Subject/Character</span>
+                        <input
+                            type="text"
+                            id="subject"
+                            placeholder="e.g., a woman in a red dress, a robot"
+                            class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                    </label>
+
+                    <label class="block">
+                        <span class="text-slate-300 text-sm font-medium">Action</span>
+                        <input
+                            type="text"
+                            id="action"
+                            placeholder="e.g., walking, dancing, looking at camera"
+                            class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                    </label>
+                </div>
+
+                <!-- Setting -->
+                <div class="bg-slate-800 rounded-lg p-5 border border-slate-700">
+                    <h2 class="text-xl font-semibold text-white mb-4">Setting</h2>
+                    
+                    <label class="block">
+                        <span class="text-slate-300 text-sm font-medium">Location/Environment</span>
+                        <input
+                            type="text"
+                            id="setting"
+                            placeholder="e.g., in a forest, on a city street, in space"
+                            class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                    </label>
+                </div>
+            </div>
+
+            <!-- Camera Controls -->
+            <div class="bg-slate-800 rounded-lg p-5 mb-6 border border-slate-700">
+                <h2 class="text-xl font-semibold text-white mb-4">Camera Settings</h2>
+                
+                <div class="grid md:grid-cols-3 gap-4">
+                    <label class="block">
+                        <span class="text-slate-300 text-sm font-medium">Shot Type</span>
+                        <select id="shotType" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">None</option>
+                            <option value="extreme close-up">extreme close-up</option>
+                            <option value="close-up">close-up</option>
+                            <option value="medium close-up">medium close-up</option>
+                            <option value="medium shot">medium shot</option>
+                            <option value="medium wide shot">medium wide shot</option>
+                            <option value="wide shot">wide shot</option>
+                            <option value="extreme wide shot">extreme wide shot</option>
+                            <option value="full body shot">full body shot</option>
+                        </select>
+                    </label>
+
+                    <label class="block">
+                        <span class="text-slate-300 text-sm font-medium">Camera Angle</span>
+                        <select id="cameraAngle" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">None</option>
+                            <option value="eye level">eye level</option>
+                            <option value="low angle">low angle</option>
+                            <option value="high angle">high angle</option>
+                            <option value="bird's eye view">bird's eye view</option>
+                            <option value="worm's eye view">worm's eye view</option>
+                            <option value="dutch angle">dutch angle</option>
+                            <option value="over the shoulder">over the shoulder</option>
+                            <option value="point of view">point of view</option>
+                            <option value="profile view">profile view</option>
+                        </select>
+                    </label>
+
+                    <label class="block">
+                        <span class="text-slate-300 text-sm font-medium">Camera Movement</span>
+                        <select id="cameraMovement" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">None</option>
+                            <option value="static shot">static shot</option>
+                            <option value="slow pan left">slow pan left</option>
+                            <option value="slow pan right">slow pan right</option>
+                            <option value="pan up">pan up</option>
+                            <option value="pan down">pan down</option>
+                            <option value="zoom in">zoom in</option>
+                            <option value="zoom out">zoom out</option>
+                            <option value="dolly forward">dolly forward</option>
+                            <option value="dolly back">dolly back</option>
+                            <option value="tracking shot">tracking shot</option>
+                            <option value="crane shot">crane shot</option>
+                            <option value="handheld">handheld</option>
+                            <option value="smooth gimbal">smooth gimbal</option>
+                            <option value="aerial view">aerial view</option>
+                            <option value="orbit around subject">orbit around subject</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Visual Style -->
+            <div class="bg-slate-800 rounded-lg p-5 mb-6 border border-slate-700">
+                <h2 class="text-xl font-semibold text-white mb-4">Visual Style & Atmosphere</h2>
+                
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <label class="block">
+                        <span class="text-slate-300 text-sm font-medium">Lighting</span>
+                        <select id="lighting" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">None</option>
+                            <option value="natural lighting">natural lighting</option>
+                            <option value="golden hour">golden hour</option>
+                            <option value="soft lighting">soft lighting</option>
+                            <option value="dramatic lighting">dramatic lighting</option>
+                            <option value="cinematic lighting">cinematic lighting</option>
+                            <option value="backlit">backlit</option>
+                            <option value="rim lighting">rim lighting</option>
+                            <option value="studio lighting">studio lighting</option>
+                            <option value="volumetric lighting">volumetric lighting</option>
+                            <option value="neon lighting">neon lighting</option>
+                            <option value="candlelight">candlelight</option>
+                            <option value="moonlight">moonlight</option>
+                            <option value="sunlight">sunlight</option>
+                        </select>
+                    </label>
+
+                    <label class="block">
+                        <span class="text-slate-300 text-sm font-medium">Style</span>
+                        <select id="style" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">None</option>
+                            <option value="cinematic">cinematic</option>
+                            <option value="realistic">realistic</option>
+                            <option value="documentary style">documentary style</option>
+                            <option value="music video style">music video style</option>
+                            <option value="anime style">anime style</option>
+                            <option value="3D rendered">3D rendered</option>
+                            <option value="vintage film">vintage film</option>
+                            <option value="noir">noir</option>
+                            <option value="sci-fi">sci-fi</option>
+                            <option value="fantasy">fantasy</option>
+                            <option value="horror">horror</option>
+                            <option value="dreamy">dreamy</option>
+                            <option value="gritty">gritty</option>
+                            <option value="minimalist">minimalist</option>
+                        </select>
+                    </label>
+
+                    <label class="block">
+                        <span class="text-slate-300 text-sm font-medium">Time of Day</span>
+                        <select id="timeOfDay" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">None</option>
+                            <option value="dawn">dawn</option>
+                            <option value="morning">morning</option>
+                            <option value="midday">midday</option>
+                            <option value="afternoon">afternoon</option>
+                            <option value="golden hour">golden hour</option>
+                            <option value="dusk">dusk</option>
+                            <option value="twilight">twilight</option>
+                            <option value="night">night</option>
+                            <option value="midnight">midnight</option>
+                        </select>
+                    </label>
+
+                    <label class="block">
+                        <span class="text-slate-300 text-sm font-medium">Weather</span>
+                        <select id="weather" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">None</option>
+                            <option value="clear sky">clear sky</option>
+                            <option value="cloudy">cloudy</option>
+                            <option value="overcast">overcast</option>
+                            <option value="rainy">rainy</option>
+                            <option value="foggy">foggy</option>
+                            <option value="misty">misty</option>
+                            <option value="snowy">snowy</option>
+                            <option value="stormy">stormy</option>
+                            <option value="windy">windy</option>
+                            <option value="sunny">sunny</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <label class="block">
+                        <span class="text-slate-300 text-sm font-medium">Mood</span>
+                        <select id="mood" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">None</option>
+                            <option value="peaceful">peaceful</option>
+                            <option value="tense">tense</option>
+                            <option value="mysterious">mysterious</option>
+                            <option value="joyful">joyful</option>
+                            <option value="melancholic">melancholic</option>
+                            <option value="energetic">energetic</option>
+                            <option value="serene">serene</option>
+                            <option value="ominous">ominous</option>
+                            <option value="romantic">romantic</option>
+                            <option value="dramatic">dramatic</option>
+                            <option value="whimsical">whimsical</option>
+                        </select>
+                    </label>
+
+                    <label class="block">
+                        <span class="text-slate-300 text-sm font-medium">Quality Preset</span>
+                        <select id="quality" class="mt-1 block w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="high quality">High Quality</option>
+                            <option value="high quality, 4k">4K Quality</option>
+                            <option value="high quality, professional">Professional</option>
+                            <option value="">None</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Generated Prompt -->
+            <div class="bg-slate-800 rounded-lg p-5 border border-slate-700">
+                <div class="flex justify-between items-center mb-3">
+                    <h2 class="text-xl font-semibold text-white">Generated Prompt</h2>
+                    <div class="flex gap-2">
+                        <button
+                            id="resetBtn"
+                            class="flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-md transition-colors"
+                        >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 4v6h6M23 20v-6h-6"></path>
+                                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+                            </svg>
+                            Reset
+                        </button>
+                        <button
+                            id="copyBtn"
+                            class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors"
+                        >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span id="copyText">Copy</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-900 rounded-md p-4 border border-slate-600">
+                    <p id="prompt" class="text-slate-200 font-mono text-sm leading-relaxed">
+                        Your prompt will appear here as you make selections...
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get all input elements
+        const inputs = {
+            subject: document.getElementById('subject'),
+            action: document.getElementById('action'),
+            setting: document.getElementById('setting'),
+            lighting: document.getElementById('lighting'),
+            cameraMovement: document.getElementById('cameraMovement'),
+            cameraAngle: document.getElementById('cameraAngle'),
+            shotType: document.getElementById('shotType'),
+            style: document.getElementById('style'),
+            mood: document.getElementById('mood'),
+            timeOfDay: document.getElementById('timeOfDay'),
+            weather: document.getElementById('weather'),
+            quality: document.getElementById('quality')
+        };
+
+        const promptDisplay = document.getElementById('prompt');
+        const copyBtn = document.getElementById('copyBtn');
+        const copyText = document.getElementById('copyText');
+        const resetBtn = document.getElementById('resetBtn');
+
+        function generatePrompt() {
+            const parts = [
+                inputs.subject.value,
+                inputs.action.value,
+                inputs.setting.value,
+                inputs.shotType.value,
+                inputs.cameraAngle.value,
+                inputs.cameraMovement.value,
+                inputs.lighting.value,
+                inputs.timeOfDay.value,
+                inputs.weather.value,
+                inputs.style.value,
+                inputs.mood.value,
+                inputs.quality.value
+            ].filter(val => val.trim() !== '');
+
+            const prompt = parts.join(', ');
+            promptDisplay.textContent = prompt || 'Your prompt will appear here as you make selections...';
+        }
+
+        // Add event listeners to all inputs
+        Object.values(inputs).forEach(input => {
+            input.addEventListener('input', generatePrompt);
+            input.addEventListener('change', generatePrompt);
+        });
+
+        // Copy button
+        copyBtn.addEventListener('click', () => {
+            const text = promptDisplay.textContent;
+            if (text !== 'Your prompt will appear here as you make selections...') {
+                navigator.clipboard.writeText(text).then(() => {
+                    copyText.textContent = 'Copied!';
+                    setTimeout(() => {
+                        copyText.textContent = 'Copy';
+                    }, 2000);
+                });
+            }
+        });
+
+        // Reset button
+        resetBtn.addEventListener('click', () => {
+            Object.values(inputs).forEach(input => {
+                if (input.id === 'quality') {
+                    input.value = 'high quality';
+                } else {
+                    input.value = '';
+                }
+            });
+            generatePrompt();
+        });
+    </script>
+</body>
+</html>
